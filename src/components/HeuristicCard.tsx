@@ -19,13 +19,17 @@ export default function HeuristicCard({ h, index }: HeuristicCardProps) {
   const [open, setOpen] = useState(false);
   const color = getScoreColor(h.score);
   const sev = getSeverityConfig(h.severity);
+  // pass/fail based on score threshold (e.g. >=50)
+  const passed = h.score >= 50;
+  const bg = passed ? "rgba(0,229,160,0.04)" : "rgba(255,77,109,0.04)";
+  const defaultBorder = passed ? "rgba(0,229,160,0.15)" : "rgba(255,77,109,0.15)";
 
   return (
     <div
       className="rounded-xl border transition-all duration-200 cursor-pointer overflow-hidden"
       style={{
-        background: "#0c1523",
-        borderColor: open ? "#2d4a6e" : "#1a2d45",
+        background: bg,
+        borderColor: open ? "#2d4a6e" : defaultBorder,
         animationDelay: `${index * 0.06}s`,
       }}
       onClick={() => setOpen(!open)}

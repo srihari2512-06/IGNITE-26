@@ -8,6 +8,7 @@ import WCAGRow from "@/components/WCAGRow";
 import HeuristicsRadar from "@/components/HeuristicsRadar";
 import LoadingState from "@/components/LoadingState";
 import { HEURISTICS_META, getSeverityConfig } from "@/lib/prompt";
+import { DemoOne } from "./components/demo";
 
 type InputMode = "url" | "screenshot";
 type ActiveTab = "overview" | "heuristics" | "wcag" | "fixes";
@@ -132,19 +133,19 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen font-body">
+    <div className="min-h-screen font-body relative">
+      <DemoOne isBackground={true} />
       {/* Header */}
-      <header className="border-b border-bg-border sticky top-0 z-50 backdrop-blur-md"
-        style={{ background: "rgba(7,12,20,0.9)" }}>
+      <header className=" top-0 z-50"
+        style={{ background:"" }}>
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg flex items-center justify-center text-sm"
-              style={{ background: "linear-gradient(135deg, #00d4ff22, #00e5a022)", border: "1px solid #00d4ff33" }}>
-              🔬
+              style={{ background: "#EEEEEE", border: "1px solid #00d4ff33" }}>
             </div>
             <div>
-              <h1 className="text-sm font-bold font-display text-text-primary tracking-wide">UX AUDITOR AI</h1>
-              <p className="text-[10px] font-mono text-text-muted tracking-widest">POWERED BY GEMMA-3N-E2B-IT</p>
+              <h1 className="text-sm font-bold font-display color: rgb(226 234 246) ">UX AUDITOR AI</h1>
+              <p className="text-[10px] font-mono color: rgb(74 85 104) ">POWERED BY CodeKnights</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -154,21 +155,21 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 py-10 space-y-8">
+      <main className="max-w-6xl mx-auto px-6 py-10 space-y-8 relative z-10">
         {/* Hero */}
         {!result && !loading && (
           <div className="text-center space-y-4 py-6 animate-fade-up">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono border"
-              style={{ background: "rgba(0,212,255,0.06)", borderColor: "rgba(0,212,255,0.2)", color: "#00d4ff" }}>
+              style={{color: "#EEEEEE" }}>
               <span className="animate-pulse">●</span> Nielsen Heuristics + WCAG 2.1 Evaluation
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold font-display text-text-primary leading-tight">
-              Audit Any UI in{" "}
-              <span className="text-gradient-cyan">Seconds</span>
+            <h2 className="text-4xl md:text-5xl font-bold font-display leading-tight">
+              <span style={{ color: "#EEEEEE" }}>Audit Any UI in</span>{" "}
+              <span style={{ background: "linear-gradient(to right, #2d4a6e, #393E46)", WebkitBackgroundClip: "text", color: "transparent" }}>Seconds</span>
             </h2>
             <p className="text-text-secondary max-w-xl mx-auto text-base leading-relaxed">
               Paste a URL or upload a screenshot. Get a comprehensive UX heuristic evaluation
-              and WCAG accessibility audit powered by Gemma AI.
+              and WCAG accessibility audit powered by Gemini AI.
             </p>
           </div>
         )}
@@ -176,7 +177,7 @@ export default function Home() {
         {/* Input Panel */}
         <div
           className="rounded-2xl border p-6 space-y-5 animate-fade-up stagger-2"
-          style={{ background: "#0c1523", borderColor: "#1a2d45" }}
+          style={{ background: "", borderColor: "transparent" }}
         >
           {/* Mode toggle */}
           <div className="flex gap-2">
@@ -186,7 +187,7 @@ export default function Home() {
                 onClick={() => setMode(m)}
                 className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200"
                 style={{
-                  background: mode === m ? "rgba(0,212,255,0.12)" : "transparent",
+                  background: mode === m ? "#2d4a6e" : "#EEEEEE",
                   border: `1px solid ${mode === m ? "#00d4ff44" : "#1a2d45"}`,
                   color: mode === m ? "#00d4ff" : "#4a5568",
                 }}
@@ -224,7 +225,7 @@ export default function Home() {
           {/* Screenshot upload */}
           {mode === "screenshot" && (
             <div
-              className="rounded-xl border-2 border-dashed transition-all duration-200 cursor-pointer"
+              className="rounded-xl border-2 transition-all duration-200 cursor-pointer"
               style={{
                 borderColor: dragOver ? "#00d4ff66" : "#1a2d45",
                 background: dragOver ? "rgba(0,212,255,0.05)" : "#070c14",
@@ -430,8 +431,8 @@ export default function Home() {
                       key={i}
                       className="rounded-xl border p-5 space-y-2 animate-fade-up"
                       style={{
-                        background: "#0c1523",
-                        borderColor: sev.border,
+                        background: fix.severity === 'critical' ? "rgba(255,77,109,0.04)" : "rgba(0,229,160,0.04)",
+                        borderColor: fix.severity === 'critical' ? "rgba(255,77,109,0.15)" : "rgba(0,229,160,0.15)",
                         animationDelay: `${i * 0.1}s`,
                       }}
                     >
@@ -469,7 +470,7 @@ export default function Home() {
             UX AUDITOR AI — Nielsen Heuristics + WCAG 2.1
           </p>
           <p className="text-xs font-mono text-text-muted">
-            Powered by <span style={{ color: "#00d4ff" }}>Gemma-3n-e2b-it</span> via Google AI Studio
+            Powered by <span style={{ color: "#00d4ff" }}>Gemini</span> 
           </p>
         </div>
       </footer>

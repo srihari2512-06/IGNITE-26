@@ -23,7 +23,7 @@ const CustomTooltip = ({ active, payload }: any) => {
     return (
       <div
         className="px-3 py-2 rounded-lg text-xs font-mono"
-        style={{ background: "#0c1523", border: "1px solid #1a2d45", color: "#00d4ff" }}
+        style={{ background: "#526D82", border: "1px solid #1a2d45", color: "#00d4ff" }}
       >
         {payload[0].payload.subject}: <strong>{payload[0].value}</strong>
       </div>
